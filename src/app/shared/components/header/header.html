@@ -1,0 +1,58 @@
+@if (usuario(); as u) {
+  <header class="header">
+    <div class="marca">
+      <span class="logo text-title-2">Tramo</span>
+      @if (esSuperAdmin()) {
+        <span class="super-admin text-label">Super admin</span>
+      } @else if (u.tallerNombre) {
+        <span class="taller text-small">{{ u.tallerNombre }}</span>
+      }
+    </div>
+
+    @if (items().length > 0) {
+      <nav class="nav" [class.nav-unico]="items().length === 1" aria-label="Principal">
+        @for (item of items(); track item.ruta) {
+          <a
+            class="nav-link text-small"
+            [routerLink]="item.ruta"
+            routerLinkActive="activo"
+            ariaCurrentWhenActive="page"
+            >{{ item.etiqueta }}</a
+          >
+        }
+      </nav>
+    }
+
+    <div class="cuenta" #cuenta>
+      <button
+        #botonCuenta
+        type="button"
+        class="boton-cuenta"
+        [attr.aria-label]="'Tu cuenta: ' + nombreCompleto()"
+        [attr.aria-expanded]="menuAbierto()"
+        aria-controls="menu-cuenta"
+        (click)="alternarMenu()"
+      >
+        <span class="avatar text-label" aria-hidden="true">{{ inicialesAvatar() }}</span>
+        <span class="nombre text-small">{{ nombreCompleto() }}</span>
+      </button>
+
+      <div class="panel" id="menu-cuenta" [hidden]="!menuAbierto()">
+        <div class="datos">
+          <p class="text-body-strong">{{ nombreCompleto() }}</p>
+          <p class="email text-small">{{ u.email }}</p>
+          <p class="text-label">{{ rolEnPalabras() }}</p>
+        </div>
+        <hr class="separador" />
+        <button
+          type="button"
+          class="cerrar-sesion text-small"
+          [disabled]="saliendo()"
+          (click)="cerrarSesion()"
+        >
+          Cerrar sesión
+        </button>
+      </div>
+    </div>
+  </header>
+}

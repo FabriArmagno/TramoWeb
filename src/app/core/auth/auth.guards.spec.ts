@@ -69,8 +69,9 @@ describe('auth guards', () => {
     expect(router.serializeUrl(resultado)).toBe('/');
   });
 
-  it('rutaDeInicio lleva al super admin a talleres', () => {
-    expect(rutaDeInicio('SUPER_ADMIN')).toBe('/talleres');
+  it('rutaDeInicio lleva a cada rol a su panel', () => {
+    expect(rutaDeInicio('SUPER_ADMIN')).toBe('/superadmin');
+    expect(rutaDeInicio('ADMIN')).toBe('/admin');
     expect(rutaDeInicio(null)).toBe('/login');
   });
 });

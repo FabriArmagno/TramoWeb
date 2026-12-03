@@ -1,5 +1,5 @@
 <section class="pagina tr-with-action-bar">
-  <a class="tr-btn tr-btn-ghost tr-btn-sm volver" routerLink="/talleres">
+  <a class="tr-btn tr-btn-ghost tr-btn-sm volver" routerLink="/superadmin/talleres">
     <svg lucideArrowLeft aria-hidden="true"></svg>
     Talleres
   </a>
@@ -126,7 +126,7 @@
     }
 
     <div class="tr-action-bar">
-      <a class="tr-btn tr-btn-ghost" routerLink="/talleres">Cancelar</a>
+      <a class="tr-btn tr-btn-ghost" routerLink="/superadmin/talleres">Cancelar</a>
       <button type="submit" class="tr-btn tr-btn-primary" [disabled]="f().submitting()">
         {{ f().submitting() ? 'Creando taller…' : 'Crear taller' }}
       </button>

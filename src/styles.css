@@ -1,4 +1,5 @@
 /* Estilos globales de Tramo. Fuente de verdad: DESIGN.md. */
+@import "@fontsource/barlow-condensed/700.css"; /* Patentes (app-card-patente) */
 @import "./styles/tokens.css";
 @import "./styles/base.css";
 @import "./styles/components.css";

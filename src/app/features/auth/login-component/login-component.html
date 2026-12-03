@@ -1,4 +1,5 @@
 <section>
+  @if (esDesktop()) {
   <div class="info_login">
     <h2>Tramo</h2>
     <div>
@@ -7,8 +8,11 @@
         El taller carga el siniestro y el productor lo ve desde el celular, sin tener que llamar.
       </p>
     </div>
-    <div class="card_siniestro"></div>
+    <div class="card_siniestro_container">
+      <app-card-siniestro></app-card-siniestro>
+    </div>
   </div>
+  }
   <div class="login_form">
     <h3>Ingresá a tu cuenta</h3>
     <form novalidate (submit)="onSubmit($event)">

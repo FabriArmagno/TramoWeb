@@ -1,0 +1,234 @@
+/* Mobile first: por debajo de 768px la navegación va en su propia fila, con scroll horizontal. */
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-6);
+  padding: var(--space-2) var(--space-4);
+  background: var(--surface-raised);
+  border-bottom: 1px solid var(--line);
+}
+
+p {
+  margin: 0;
+}
+
+/* ---------- Marca ---------- */
+
+/* En celular ocupa el espacio que deja el botón de cuenta y el taller se trunca */
+.marca {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+}
+
+.logo {
+  flex: none;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.taller {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink-muted);
+}
+
+.super-admin {
+  flex: none;
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-full);
+  background: var(--laton-soft);
+  color: var(--laton-ink);
+}
+
+/* ---------- Navegación ---------- */
+
+/* Fila propia que llega de borde a borde; el padding deja lugar al anillo de foco */
+.nav {
+  order: 1;
+  flex: 0 0 calc(100% + 2 * var(--space-4));
+  min-width: 0;
+  margin-inline: calc(-1 * var(--space-4));
+  padding: var(--space-1) var(--space-4);
+  display: flex;
+  flex-wrap: nowrap;
+  gap: var(--space-1);
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+/* Con un solo ítem (productor) no hace falta navegación en el celular */
+.nav-unico {
+  display: none;
+}
+
+.nav-link {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-min);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  color: var(--ink-muted);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav-link:hover {
+  background: var(--surface-sunken);
+  color: var(--ink);
+}
+
+.nav-link.activo {
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+
+.nav-link:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* ---------- Cuenta ---------- */
+
+.cuenta {
+  position: relative;
+  flex: none;
+  margin-left: auto;
+}
+
+.boton-cuenta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--touch-min);
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.boton-cuenta:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  background: var(--surface-sunken);
+}
+
+/* En celular solo el avatar; el nombre queda en el aria-label del botón */
+.nombre {
+  display: none;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ---------- Panel de cuenta ---------- */
+
+.panel {
+  position: absolute;
+  top: calc(100% + var(--space-1));
+  right: 0;
+  z-index: 20;
+  min-width: 240px;
+  max-width: calc(100vw - 2 * var(--space-4));
+  padding: var(--space-2);
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-2);
+}
+
+.panel[hidden] {
+  display: none;
+}
+
+.datos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-3);
+}
+
+.email {
+  color: var(--ink-muted);
+  overflow-wrap: anywhere;
+}
+
+.separador {
+  margin: var(--space-2) 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+.cerrar-sesion {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: var(--touch-min);
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--ink);
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.cerrar-sesion:hover:not(:disabled) {
+  background: var(--surface-sunken);
+}
+
+.cerrar-sesion:disabled {
+  color: var(--ink-subtle);
+  cursor: not-allowed;
+}
+
+.cerrar-sesion:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* ---------- Escritorio ---------- */
+
+@media (min-width: 768px) {
+  .header {
+    padding: var(--space-2) var(--space-6);
+  }
+
+  .marca {
+    flex: 0 1 auto;
+  }
+
+  .nav,
+  .nav-unico {
+    order: 0;
+    flex: 0 1 auto;
+    margin-inline: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+
+  .nombre {
+    display: inline;
+  }
+}

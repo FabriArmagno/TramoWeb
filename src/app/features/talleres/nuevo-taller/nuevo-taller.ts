@@ -70,7 +70,9 @@ export class NuevoTaller {
       const datos = this.modelo();
       try {
         const taller = await firstValueFrom(this.api.crear(datos));
-        await this.router.navigate(['/talleres'], { state: { creado: taller.nombre } });
+        await this.router.navigate(['/superadmin/talleres'], {
+          state: { creado: taller.nombre },
+        });
       } catch (err) {
         this.errorServidor.set(this.mensajeDeError(err));
       }
