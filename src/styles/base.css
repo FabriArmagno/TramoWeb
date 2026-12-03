@@ -1,0 +1,72 @@
+/* Tramo — estilos base. Ver DESIGN.md. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Controles nativos (scrollbars, inputs, date pickers) acordes al tema */
+:root { color-scheme: light dark; }
+[data-theme="light"] { color-scheme: light; }
+[data-theme="dark"] { color-scheme: dark; }
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 24px;
+  background: var(--surface);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Layout de la app: siempre ocupa todo el alto de la pantalla.
+   app-root > header / main / footer; main se estira y la página ruteada llena main. */
+app-root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+app-root > main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* El componente de cada ruta (se inserta al lado del router-outlet) */
+app-root > main > :not(router-outlet) {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Si la página tiene un único elemento raíz (ej. <section>), también llena el alto */
+app-root > main > :not(router-outlet) > :only-child {
+  flex: 1;
+}
+
+/* Inputs en body (16px) para evitar el zoom automático de iOS */
+input,
+select,
+textarea,
+button {
+  font: inherit;
+}
+
+a {
+  color: var(--brand);
+}
+
+/* Foco visible en todo elemento interactivo */
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Íconos Lucide: trazo 1.75, color heredado */
+.tr-icon { width: 20px; height: 20px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.tr-icon-sm { width: 14px; height: 14px; stroke-width: 2; }
+.tr-icon-lg { width: 24px; height: 24px; }

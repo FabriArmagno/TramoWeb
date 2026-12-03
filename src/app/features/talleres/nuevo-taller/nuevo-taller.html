@@ -1,0 +1,135 @@
+<section class="pagina tr-with-action-bar">
+  <a class="tr-btn tr-btn-ghost tr-btn-sm volver" routerLink="/talleres">
+    <svg lucideArrowLeft aria-hidden="true"></svg>
+    Talleres
+  </a>
+
+  <header>
+    <h1 class="text-title-1">Nuevo taller</h1>
+    <p class="text-small bajada">
+      Creá el taller junto con la cuenta de su dueño. Con ese email y contraseña va a ingresar.
+    </p>
+  </header>
+
+  <form id="form-taller" class="formulario" novalidate (submit)="guardar($event)">
+    <fieldset class="grupo">
+      <legend class="text-title-2">Taller</legend>
+
+      <div class="tr-field">
+        <label class="tr-label" for="taller-nombre">Nombre del taller</label>
+        <input
+          id="taller-nombre"
+          class="tr-input"
+          autocomplete="organization"
+          [formField]="f.nombre"
+          [attr.aria-invalid]="error(f.nombre) ? 'true' : null"
+          [attr.aria-describedby]="error(f.nombre) ? 'taller-nombre-error' : null"
+        />
+        @if (error(f.nombre); as mensaje) {
+          <p class="tr-field-error" id="taller-nombre-error">
+            <svg lucideCircleAlert [size]="14" aria-hidden="true"></svg>{{ mensaje }}
+          </p>
+        }
+      </div>
+    </fieldset>
+
+    <fieldset class="grupo">
+      <legend class="text-title-2">Dueño del taller</legend>
+
+      <div class="fila-doble">
+        <div class="tr-field">
+          <label class="tr-label" for="admin-nombre">Nombre</label>
+          <input
+            id="admin-nombre"
+            class="tr-input"
+            autocomplete="off"
+            [formField]="f.admin.nombre"
+            [attr.aria-invalid]="error(f.admin.nombre) ? 'true' : null"
+            [attr.aria-describedby]="error(f.admin.nombre) ? 'admin-nombre-error' : null"
+          />
+          @if (error(f.admin.nombre); as mensaje) {
+            <p class="tr-field-error" id="admin-nombre-error">
+              <svg lucideCircleAlert [size]="14" aria-hidden="true"></svg>{{ mensaje }}
+            </p>
+          }
+        </div>
+
+        <div class="tr-field">
+          <label class="tr-label" for="admin-apellido">Apellido</label>
+          <input
+            id="admin-apellido"
+            class="tr-input"
+            autocomplete="off"
+            [formField]="f.admin.apellido"
+            [attr.aria-invalid]="error(f.admin.apellido) ? 'true' : null"
+            [attr.aria-describedby]="error(f.admin.apellido) ? 'admin-apellido-error' : null"
+          />
+          @if (error(f.admin.apellido); as mensaje) {
+            <p class="tr-field-error" id="admin-apellido-error">
+              <svg lucideCircleAlert [size]="14" aria-hidden="true"></svg>{{ mensaje }}
+            </p>
+          }
+        </div>
+      </div>
+
+      <div class="tr-field">
+        <label class="tr-label" for="admin-email">Email</label>
+        <input
+          id="admin-email"
+          class="tr-input"
+          type="email"
+          inputmode="email"
+          autocomplete="off"
+          autocapitalize="none"
+          spellcheck="false"
+          [formField]="f.admin.email"
+          [attr.aria-invalid]="error(f.admin.email) ? 'true' : null"
+          [attr.aria-describedby]="error(f.admin.email) ? 'admin-email-error' : null"
+        />
+        @if (error(f.admin.email); as mensaje) {
+          <p class="tr-field-error" id="admin-email-error">
+            <svg lucideCircleAlert [size]="14" aria-hidden="true"></svg>{{ mensaje }}
+          </p>
+        }
+      </div>
+
+      <div class="tr-field">
+        <label class="tr-label" for="admin-password">Contraseña</label>
+        <input
+          id="admin-password"
+          class="tr-input"
+          type="password"
+          autocomplete="new-password"
+          [formField]="f.admin.password"
+          [attr.aria-invalid]="error(f.admin.password) ? 'true' : null"
+          [attr.aria-describedby]="
+            error(f.admin.password) ? 'admin-password-error' : 'admin-password-ayuda'
+          "
+        />
+        @if (error(f.admin.password); as mensaje) {
+          <p class="tr-field-error" id="admin-password-error">
+            <svg lucideCircleAlert [size]="14" aria-hidden="true"></svg>{{ mensaje }}
+          </p>
+        } @else {
+          <p class="tr-hint" id="admin-password-ayuda">
+            Entre 8 y 72 caracteres. Pasásela al dueño para su primer ingreso.
+          </p>
+        }
+      </div>
+    </fieldset>
+
+    @if (errorServidor(); as mensaje) {
+      <div class="tr-banner tr-banner-danger" role="alert">
+        <svg lucideCircleAlert aria-hidden="true"></svg>
+        <p>{{ mensaje }}</p>
+      </div>
+    }
+
+    <div class="tr-action-bar">
+      <a class="tr-btn tr-btn-ghost" routerLink="/talleres">Cancelar</a>
+      <button type="submit" class="tr-btn tr-btn-primary" [disabled]="f().submitting()">
+        {{ f().submitting() ? 'Creando taller…' : 'Crear taller' }}
+      </button>
+    </div>
+  </form>
+</section>

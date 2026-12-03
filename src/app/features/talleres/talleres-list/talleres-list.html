@@ -1,0 +1,73 @@
+<section class="pagina tr-with-action-bar">
+  <header class="encabezado">
+    <div>
+      <h1 class="text-title-1">Talleres</h1>
+      @if (talleres.hasValue() && talleres.value().length > 0) {
+        <p class="text-small resumen">{{ resumen() }}</p>
+      }
+    </div>
+    <a class="tr-btn tr-btn-primary tr-btn-sm solo-escritorio" routerLink="nuevo">
+      <svg lucidePlus aria-hidden="true"></svg>
+      Nuevo taller
+    </a>
+  </header>
+
+  @if (recienCreado(); as nombre) {
+    <div class="tr-banner tr-banner-success" role="status">
+      <svg lucideCircleCheck aria-hidden="true"></svg>
+      <p>
+        <span class="tr-banner-title">Creaste {{ nombre }}.</span>
+        Su dueño ya puede ingresar con el email y la contraseña que cargaste.
+      </p>
+    </div>
+  }
+
+  @if (talleres.isLoading()) {
+    <p class="text-small estado" aria-live="polite">Cargando talleres…</p>
+  } @else if (talleres.error()) {
+    <div class="tr-banner tr-banner-danger" role="alert">
+      <svg lucideCircleAlert aria-hidden="true"></svg>
+      <div class="banner-cuerpo">
+        <p><span class="tr-banner-title">No pudimos cargar los talleres.</span></p>
+        <button type="button" class="tr-btn tr-btn-secondary tr-btn-sm" (click)="talleres.reload()">
+          Reintentar
+        </button>
+      </div>
+    </div>
+  } @else if (talleres.hasValue() && talleres.value().length === 0) {
+    <div class="vacio">
+      <svg lucideBuilding [size]="24" aria-hidden="true"></svg>
+      <h2 class="text-title-3">Todavía no hay talleres</h2>
+      <p class="text-small">Creá el primero junto con la cuenta de su dueño.</p>
+    </div>
+  } @else if (talleres.hasValue()) {
+    <ul class="lista">
+      @for (taller of talleres.value(); track taller.id) {
+        <li class="fila">
+          <div class="fila-datos">
+            <h2 class="text-title-3 fila-nombre">{{ taller.nombre }}</h2>
+            <span class="text-data fila-id">#{{ taller.id }}</span>
+          </div>
+          @if (taller.activo) {
+            <span class="estado-taller activo">
+              <svg lucideCheck [size]="14" aria-hidden="true"></svg>
+              Activo
+            </span>
+          } @else {
+            <span class="estado-taller inactivo">
+              <svg lucideCirclePause [size]="14" aria-hidden="true"></svg>
+              Inactivo
+            </span>
+          }
+        </li>
+      }
+    </ul>
+  }
+
+  <div class="tr-action-bar solo-celular">
+    <a class="tr-btn tr-btn-primary" routerLink="nuevo">
+      <svg lucidePlus aria-hidden="true"></svg>
+      Nuevo taller
+    </a>
+  </div>
+</section>

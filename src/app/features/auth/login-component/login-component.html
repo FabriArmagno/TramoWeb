@@ -1,0 +1,33 @@
+<section>
+  <div class="info_login">
+    <h2>Tramo</h2>
+    <div>
+      <h3>Cada siniestro, tramo por tramo.</h3>
+      <p>
+        El taller carga el siniestro y el productor lo ve desde el celular, sin tener que llamar.
+      </p>
+    </div>
+    <div class="card_siniestro"></div>
+  </div>
+  <div class="login_form">
+    <h3>Ingresá a tu cuenta</h3>
+    <form novalidate (submit)="onSubmit($event)">
+      <div class="form_group">
+        <label for="email">Email</label>
+        <input type="text" id="email" [formField]="loginForm.email" class="form_control" />
+      </div>
+      <div class="form_group">
+        <label for="password">Contraseña</label>
+        <input
+          type="password"
+          id="password"
+          [formField]="loginForm.password"
+          class="form_control"
+        />
+      </div>
+      <a href="">¿Olvidaste tu contraseña?</a>
+
+      <button type="submit" class="btn btn_primary">Ingresar</button>
+    </form>
+  </div>
+</section>

@@ -1,0 +1,98 @@
+/* Tramo — CSS de referencia de los componentes (clases tr-*). Copia del apéndice de DESIGN.md. */
+
+/* Button */
+.tr-btn { font: inherit; font-size: 16px; font-weight: 600; line-height: 24px; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); height: var(--control-h); padding: 0 var(--space-5); border-radius: var(--radius-md); border: 1px solid transparent; cursor: pointer; transition: background-color .15s ease, border-color .15s ease, color .15s ease; -webkit-tap-highlight-color: transparent; text-decoration: none; }
+.tr-btn:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.tr-btn:disabled { cursor: not-allowed; background: var(--surface-sunken); border-color: var(--surface-sunken); color: var(--ink-subtle); }
+.tr-btn-sm { height: var(--control-h-sm); padding: 0 var(--space-3); font-size: 14px; }
+.tr-btn-block { display: flex; width: 100%; }
+.tr-btn-primary { background: var(--brand); color: var(--on-brand); }
+.tr-btn-primary:hover:not(:disabled) { background: var(--brand-strong); }
+.tr-btn-secondary { background: var(--surface-raised); color: var(--ink); border-color: var(--line-strong); }
+.tr-btn-secondary:hover:not(:disabled) { background: var(--surface-sunken); }
+.tr-btn-ghost { background: transparent; color: var(--brand); }
+.tr-btn-ghost:hover:not(:disabled) { background: var(--brand-soft); }
+.tr-btn-danger { background: var(--surface-raised); color: var(--danger); border-color: var(--danger); }
+.tr-btn-danger:hover:not(:disabled) { background: var(--danger-soft); }
+
+/* StatusBadge */
+.tr-badge { display: inline-flex; align-items: center; gap: var(--space-1); height: 28px; padding: 0 var(--space-3) 0 10px; border-radius: var(--radius-full); font-size: 13px; line-height: 16px; font-weight: 600; letter-spacing: .01em; white-space: nowrap; }
+.tr-badge-neutral { background: var(--surface-sunken); color: var(--ink-muted); }
+.tr-badge-brand { background: var(--brand-soft); color: var(--brand); }
+.tr-badge-warning { background: var(--warning-soft); color: var(--warning); }
+.tr-badge-danger { background: var(--danger-soft); color: var(--danger); }
+.tr-badge-success { background: var(--success-soft); color: var(--success); }
+
+/* RepairTimeline */
+.tr-tl { list-style: none; margin: 0; padding: 0; }
+.tr-tl-step { position: relative; display: grid; grid-template-columns: 28px 1fr; column-gap: var(--space-3); padding-bottom: var(--space-5); }
+.tr-tl-step:last-child { padding-bottom: 0; }
+.tr-tl-step::before { content: ""; position: absolute; left: 13px; top: 30px; bottom: 2px; width: 2px; border-radius: 2px; background: var(--line); }
+.tr-tl-step:last-child::before { display: none; }
+.tr-tl-step.is-done::before { background: var(--brand); }
+.tr-tl-node { width: 28px; height: 28px; border-radius: var(--radius-full); display: grid; place-items: center; box-sizing: border-box; border: 2px solid var(--line-strong); background: var(--surface-raised); color: var(--ink-subtle); }
+.is-done .tr-tl-node { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
+.is-current .tr-tl-node { border-color: var(--brand); color: var(--brand); box-shadow: 0 0 0 4px var(--brand-soft); }
+.is-current .tr-tl-node::after { content: ""; width: 10px; height: 10px; border-radius: var(--radius-full); background: var(--brand); }
+.is-blocked .tr-tl-node { border-color: var(--warning); color: var(--warning); background: var(--warning-soft); }
+.tr-tl-body { padding-top: 2px; min-width: 0; }
+.tr-tl-title { margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; color: var(--ink); }
+.is-pending .tr-tl-title { font-weight: 500; color: var(--ink-muted); }
+.tr-tl-meta { margin: 2px 0 0; font-size: 14px; line-height: 20px; color: var(--ink-subtle); }
+.tr-tl-note { margin: var(--space-2) 0 0; font-size: 14px; line-height: 20px; color: var(--ink-muted); }
+.tr-tl-photos { margin-top: var(--space-2); display: inline-flex; align-items: center; gap: 6px; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--brand); }
+
+/* VehicleCard */
+.tr-card { display: block; width: 100%; box-sizing: border-box; text-align: left; font: inherit; color: inherit; background: var(--surface-raised); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow-1); padding: var(--space-4); cursor: pointer; transition: border-color .15s ease; }
+.tr-card:hover { border-color: var(--line-strong); }
+.tr-card:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.tr-card-top > .tr-icon { margin-top: 2px; color: var(--ink-subtle); }
+.tr-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-3); }
+.tr-card-title { margin: 0; font-size: 17px; line-height: 24px; font-weight: 600; letter-spacing: -0.005em; }
+.tr-card-ids { margin-top: var(--space-1); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.tr-plate { font-family: var(--font-mono); font-size: 15px; line-height: 20px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; padding: 2px var(--space-2); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); color: var(--ink); }
+.tr-claim { font-family: var(--font-mono); font-size: 14px; line-height: 20px; color: var(--ink-muted); }
+.tr-progress { margin-top: var(--space-4); }
+.tr-progress-row > span:last-child { white-space: nowrap; }
+.tr-progress-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); font-size: 14px; line-height: 20px; color: var(--ink-muted); }
+.tr-progress-row strong { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.tr-progress-track { margin-top: var(--space-2); height: 6px; border-radius: var(--radius-full); background: var(--surface-sunken); overflow: hidden; }
+.tr-progress-fill { height: 100%; border-radius: var(--radius-full); background: var(--brand); }
+.tr-progress-fill.is-success { background: var(--success); }
+.tr-progress-fill.is-warning { background: var(--warning); }
+.tr-progress-fill.is-danger { background: var(--danger); }
+.tr-card-foot { margin-top: var(--space-3); padding-top: var(--space-3); border-top: 1px solid var(--line); display: flex; align-items: center; gap: var(--space-3); font-size: 14px; line-height: 20px; color: var(--ink-subtle); }
+.tr-new { display: inline-flex; align-items: center; gap: 6px; color: var(--laton-ink); font-weight: 600; }
+.tr-new::before { content: ""; width: 8px; height: 8px; border-radius: var(--radius-full); background: var(--laton); }
+
+/* ---------- Agregados (documentados en DESIGN.md) ---------- */
+
+/* TextField */
+.tr-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.tr-label { font-size: 13px; line-height: 16px; font-weight: 600; letter-spacing: .01em; color: var(--ink); }
+.tr-input { font: inherit; font-size: 16px; line-height: 24px; width: 100%; height: var(--control-h); padding: 0 var(--space-4); border: 1px solid var(--line-strong); border-radius: var(--radius-md); background: var(--surface-raised); color: var(--ink); transition: border-color .15s ease; }
+.tr-input::placeholder { color: var(--ink-subtle); }
+.tr-input:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.tr-input:disabled { background: var(--surface-sunken); border-color: var(--surface-sunken); color: var(--ink-subtle); }
+.tr-input[aria-invalid="true"] { border-color: var(--danger); }
+.tr-hint { margin: 0; font-size: 14px; line-height: 20px; color: var(--ink-muted); }
+.tr-field-error { margin: 0; display: flex; align-items: center; gap: var(--space-1); font-size: 14px; line-height: 20px; font-weight: 600; color: var(--danger); }
+
+/* Banner */
+.tr-banner { display: flex; align-items: flex-start; gap: var(--space-3); padding: var(--space-3) var(--space-4); border-radius: var(--radius-lg); font-size: 14px; line-height: 20px; }
+.tr-banner > svg { flex: none; margin-top: 0; }
+.tr-banner p { margin: 0; }
+.tr-banner-title { font-weight: 600; }
+.tr-banner-danger { background: var(--danger-soft); color: var(--danger); }
+.tr-banner-success { background: var(--success-soft); color: var(--success); }
+.tr-banner-info { background: var(--brand-soft); color: var(--brand); }
+
+/* ActionBar: en celular la acción primaria queda fija al pie, a todo el ancho */
+.tr-action-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; display: flex; flex-direction: column-reverse; gap: var(--space-2); padding: var(--space-3) var(--space-4) calc(var(--space-3) + env(safe-area-inset-bottom)); background: var(--surface-raised); border-top: 1px solid var(--line); }
+.tr-action-bar > .tr-btn { width: 100%; }
+.tr-with-action-bar { padding-bottom: calc(var(--control-h) + var(--space-8)); }
+@media (min-width: 768px) {
+  .tr-action-bar { position: static; flex-direction: row; justify-content: flex-end; padding: 0; background: none; border: 0; }
+  .tr-action-bar > .tr-btn { width: auto; }
+  .tr-with-action-bar { padding-bottom: 0; }
+}

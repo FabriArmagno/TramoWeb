@@ -1,0 +1,116 @@
+.pagina {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.encabezado {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+h1,
+h2 {
+  margin: 0;
+}
+
+.resumen,
+.estado {
+  margin: var(--space-1) 0 0;
+  color: var(--ink-muted);
+}
+
+.banner-cuerpo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-1);
+}
+
+.fila-datos {
+  min-width: 0;
+}
+
+.fila-nombre {
+  overflow-wrap: anywhere;
+}
+
+.fila-id {
+  color: var(--ink-muted);
+}
+
+.estado-taller {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.estado-taller.activo {
+  color: var(--success);
+}
+
+.estado-taller.inactivo {
+  color: var(--ink-muted);
+}
+
+.vacio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-8) var(--space-4);
+  text-align: center;
+  color: var(--ink-muted);
+  background: var(--surface-sunken);
+  border-radius: var(--radius-lg);
+}
+
+.vacio h2 {
+  color: var(--ink);
+}
+
+.vacio p {
+  margin: 0;
+}
+
+.solo-escritorio {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .solo-escritorio {
+    display: inline-flex;
+  }
+
+  .solo-celular {
+    display: none;
+  }
+}

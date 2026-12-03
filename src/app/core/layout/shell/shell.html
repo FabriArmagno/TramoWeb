@@ -1,0 +1,23 @@
+<header class="barra">
+  <div class="barra-contenido">
+    <a class="marca" routerLink="/">Tramo</a>
+
+    @if (usuario(); as u) {
+      <span class="quien text-small">{{ u.nombre }} {{ u.apellido }}</span>
+    }
+
+    <button
+      type="button"
+      class="tr-btn tr-btn-ghost tr-btn-sm"
+      [disabled]="saliendo()"
+      (click)="salir()"
+    >
+      <svg lucideLogOut [size]="20" aria-hidden="true"></svg>
+      Salir
+    </button>
+  </div>
+</header>
+
+<div class="contenido">
+  <router-outlet />
+</div>
