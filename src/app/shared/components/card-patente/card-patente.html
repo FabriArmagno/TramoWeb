@@ -1,0 +1,25 @@
+@switch (formato()) {
+  @case ('MERCOSUR') {
+    <div class="chapa mercosur" aria-hidden="true">
+      <div class="franja">
+        <span class="mercosur-logo">
+          <span></span><span></span><span></span><span></span>
+        </span>
+        <span class="pais">REPÚBLICA ARGENTINA</span>
+        <span class="bandera"><span></span><span></span><span></span></span>
+      </div>
+      <div class="caracteres">{{ texto() }}</div>
+    </div>
+  }
+  @case ('VIEJA') {
+    <div class="chapa vieja" aria-hidden="true">
+      <div class="pais">REPÚBLICA ARGENTINA</div>
+      <div class="caracteres">{{ texto() }}</div>
+    </div>
+  }
+  @default {
+    <div class="chapa invalida" aria-hidden="true">
+      <div class="caracteres">{{ texto() || '—' }}</div>
+    </div>
+  }
+}

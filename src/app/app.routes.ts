@@ -11,10 +11,10 @@ export const routes: Routes = [
       import('./features/auth/login-component/login-component').then((m) => m.LoginComponent),
   },
   {
-    // Pantallas con sesión: van dentro del Shell (barra superior + contenido)
+    // Pantallas con sesión: van dentro del Layout (header + pantalla)
     path: '',
     canMatch: [sesionGuard],
-    loadComponent: () => import('./core/layout/shell/shell').then((m) => m.Shell),
+    loadComponent: () => import('./core/layout/layout').then((m) => m.Layout),
     children: [
       {
         path: '',
@@ -22,20 +22,37 @@ export const routes: Routes = [
         redirectTo: () => rutaDeInicio(inject(AuthService).rol()),
       },
       {
-        path: 'talleres',
+        // Panel del SUPER_ADMIN (los desarrolladores)
+        path: 'superadmin',
         canMatch: [rolGuard('SUPER_ADMIN')],
         children: [
+          { path: '', pathMatch: 'full', redirectTo: 'talleres' },
           {
-            path: '',
+            path: 'talleres',
             title: 'Talleres · Tramo',
             loadComponent: () =>
               import('./features/talleres/talleres-list/talleres-list').then((m) => m.TalleresList),
           },
           {
-            path: 'nuevo',
+            path: 'talleres/nuevo',
             title: 'Nuevo taller · Tramo',
             loadComponent: () =>
               import('./features/talleres/nuevo-taller/nuevo-taller').then((m) => m.NuevoTaller),
+          },
+        ],
+      },
+      {
+        path: 'admin',
+        canMatch: [rolGuard('ADMIN')],
+        children: [
+          { path: '', pathMatch: 'full', redirectTo: 'home' },
+          {
+            path: 'home',
+            title: 'Tramo',
+            loadComponent: () =>
+              import('./features/admin/admin-component/admin-component').then(
+                (m) => m.AdminComponent,
+              ),
           },
         ],
       },

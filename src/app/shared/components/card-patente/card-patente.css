@@ -1,0 +1,131 @@
+:host {
+  display: inline-block;
+  line-height: 1;
+  vertical-align: middle;
+}
+
+:host(.tamano-sm) { font-size: 0.75rem; }
+:host(.tamano-md) { font-size: 1rem; }
+:host(.tamano-lg) { font-size: 1.5rem; }
+
+/* Todas las medidas en em para que la chapa escale con el font-size. */
+.chapa {
+  box-sizing: border-box;
+  width: 10em;
+  height: 3.4em;
+  border-radius: 0.35em;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  user-select: all;
+  font-family: 'Barlow Condensed', 'Arial Narrow', Arial, sans-serif;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.25);
+}
+
+.caracteres {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.pais {
+  font-size: 0.42em;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* ---------- Modelo Mercosur (AB 123 CD) ---------- */
+.mercosur {
+  background: #fff;
+  color: #111;
+  border: 0.12em solid #111;
+}
+
+.mercosur .franja {
+  position: relative;
+  height: 0.78em;
+  background: #003399;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mercosur .mercosur-logo {
+  position: absolute;
+  left: 0.3em;
+  top: 50%;
+  width: 0.5em;
+  height: 0.5em;
+  transform: translateY(-50%);
+}
+
+/* Cruz del Sur estilizada */
+.mercosur .mercosur-logo span {
+  position: absolute;
+  width: 0.12em;
+  height: 0.12em;
+  border-radius: 50%;
+  background: #fff;
+}
+.mercosur .mercosur-logo span:nth-child(1) { left: 0.19em; top: 0; }
+.mercosur .mercosur-logo span:nth-child(2) { left: 0.38em; top: 0.18em; }
+.mercosur .mercosur-logo span:nth-child(3) { left: 0.19em; top: 0.38em; }
+.mercosur .mercosur-logo span:nth-child(4) { left: 0; top: 0.18em; }
+
+.mercosur .bandera {
+  position: absolute;
+  right: 0.3em;
+  top: 50%;
+  width: 0.7em;
+  height: 0.46em;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  outline: 0.03em solid rgb(255 255 255 / 0.6);
+}
+.mercosur .bandera span { flex: 1; }
+.mercosur .bandera span:nth-child(1),
+.mercosur .bandera span:nth-child(3) { background: #74acdf; }
+.mercosur .bandera span:nth-child(2) { background: #fff; }
+
+.mercosur .caracteres {
+  font-size: 1.95em;
+  letter-spacing: 0.04em;
+}
+
+/* ---------- Modelo 1995 (ABC 123) ---------- */
+.vieja {
+  background: #111;
+  color: #f5f5f5;
+  border: 0.12em solid #111;
+  outline: 0.06em solid #d9d9d9;
+  outline-offset: -0.26em;
+  padding: 0.3em 0.3em 0.15em;
+}
+
+.vieja .pais {
+  color: #d9d9d9;
+}
+
+.vieja .caracteres {
+  font-size: 1.95em;
+  letter-spacing: 0.08em;
+}
+
+/* ---------- Formato no reconocido ---------- */
+.invalida {
+  background: var(--p-surface-100, #f1f1f1);
+  color: var(--p-text-muted-color, #555);
+  border: 0.1em dashed currentColor;
+}
+
+.invalida .caracteres {
+  font-size: 1.4em;
+  letter-spacing: 0.04em;
+}

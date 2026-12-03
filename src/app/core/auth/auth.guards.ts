@@ -34,7 +34,9 @@ export function rolGuard(...roles: Rol[]): CanMatchFn {
 export function rutaDeInicio(rol: Rol | null): string {
   switch (rol) {
     case 'SUPER_ADMIN':
-      return '/talleres';
+      return '/superadmin';
+    case 'ADMIN':
+      return '/admin';
     default:
       return '/login';
   }
